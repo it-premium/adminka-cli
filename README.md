@@ -4,7 +4,7 @@ Command-line client for IT-Premium service management. This public repository co
 
 ## macOS pilot
 
-[Download the macOS prerelease](https://github.com/it-premium/adminka-cli/releases/tag/macos-pilot-2026.10.28.1). This small script package uses `/usr/bin/ruby` supplied by macOS; it does not bundle a runtime. Keep the extracted folder intact and run `./adminka --help` from it. No Python, Rails checkout, gems or administrator installation is needed to run it on the tested Mac.
+[Download the macOS .tar.gz and checksum from the agent availability release](https://github.com/it-premium/adminka-cli/releases/tag/cli-experimental-2026.12.23.1). This small script package uses `/usr/bin/ruby` supplied by macOS; it does not bundle a runtime. Keep the extracted folder intact and run `./adminka --help` from it. No Python, Rails checkout, gems or administrator installation is needed to run it on the tested Mac.
 
 Run the loopback-only test first:
 
@@ -20,7 +20,7 @@ Build from a committed checkout with `python3 packaging/macos/build.py /absolute
 
 **Windows execution has not yet been verified.** This is a portable packaging experiment, not a production-ready Windows release.
 
-Download the ZIP and checksum from [the experimental release](https://github.com/it-premium/adminka-cli/releases/tag/windows-pilot-2026.10.28.1). Extract the ZIP into your own user folder. Ruby is included; no Rails checkout or separate Ruby installation is intended.
+Download the ZIP and checksum from [the agent availability release](https://github.com/it-premium/adminka-cli/releases/tag/cli-experimental-2026.12.23.1). Extract the ZIP into your own user folder. Ruby is included; no Rails checkout or separate Ruby installation is intended.
 
 Open PowerShell in the extracted folder containing `adminka.cmd` and run the offline test first:
 
@@ -37,7 +37,7 @@ After that passes, coordinate live login and read-only testing:
 .\adminka.cmd tickets --my
 ```
 
-Open the URL printed during login and approve the matching code using your own account. Do not share tokens or configuration files. The pilot does not include ticket mutations. API permissions remain those of the authenticated account.
+Open the URL printed during login and approve the matching code using your own account. Do not share tokens or configuration files. API permissions remain those of the authenticated account.
 
 [Ukrainian pilot instructions in IT-Premium Writebook](https://writebook.it-expert.com.ua/4/adminka/94/adminka-cli-windows) (organizational access may be required).
 
@@ -63,10 +63,8 @@ New builds record this distribution repository’s current commit as `source_rev
 
 See [NOTICES.md](NOTICES.md). Public availability is not an additional open-source license grant for the Adminka code.
 
-## Next release: comment deletion
+## Comment deletion
 
 `adminka delete-comment ACTIVITY_ID [--json]` removes a non-automated comment
 for authorized power-role users. Obtain its ID with `adminka ticket TICKET_ID --json`.
 This requires the API from adminka-core PR #750 to be deployed on the target server.
-The existing October download links above do not include this command.
-Keep the next packages experimental; Windows execution remains unverified.
