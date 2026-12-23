@@ -435,16 +435,19 @@ module Adminka
       return if output(data, json)
 
       rows = Array(data).map do |a|
+        status = a["availability_status"] || {}
         [
           a["id"],
           a["name"] || "-",
           a["is_queueable"] ? "yes" : "no",
           "#{a['duration'] || 0} min",
-          "#{a['travel_duration'] || 0} min"
+          "#{a['travel_duration'] || 0} min",
+          status["human_state_name"] || status["state_name"] || "-",
+          status["expected_return_at"] || "-"
         ]
       end
 
-      puts Formatters.table(%w[ID Name Queueable Duration Travel], rows)
+      puts Formatters.table([ "ID", "Name", "Queueable", "Duration", "Travel", "Availability", "Expected return" ], rows)
     end
 
     def self.counters(args)
@@ -807,7 +810,7 @@ module Adminka
           clients         List clients
           slas            List a client's SLAs (CLIENT_ID)
           employees       List a client's employees (CLIENT_ID)
-          agents          List agents with today's activity
+          agents          List agents with activity, availability and expected return
           counters        Show ticket counters overview
           time-logs       Export bounded raw time logs or grouped reporting totals
           ticket-history  Export historical tickets (any state, incl. resolved/closed) by date range

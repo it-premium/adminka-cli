@@ -2,6 +2,10 @@
 
 Command-line client for IT-Premium service management. This public repository contains the CLI and packaging tools; the Rails application is maintained separately.
 
+## Agent availability
+
+Run `adminka agents` to see queue eligibility, activity, current availability and expected return time. The table preserves the server's language and timestamp offset. A dash means a value is missing or hidden. Bots and customers see dashes for both new columns. Use `adminka agents --json` for the original API response.
+
 ## macOS pilot
 
 [Download the macOS prerelease](https://github.com/it-premium/adminka-cli/releases/tag/macos-pilot-2026.10.28.1). This small script package uses `/usr/bin/ruby` supplied by macOS; it does not bundle a runtime. Keep the extracted folder intact and run `./adminka --help` from it. No Python, Rails checkout, gems or administrator installation is needed to run it on the tested Mac.
@@ -49,7 +53,7 @@ Deleting the extracted folder does not delete credentials stored separately unde
 
 ## Provenance
 
-The current CLI is an exact copy from application revision `1d3fe0d09d123457abd1b5532b01bd50736e1740`. `manifest.json` records the CLI digest and RubyInstaller archive provenance. This repository has its own Git history; no Rails repository history is included.
+The current CLI is an exact copy from application revision `ffd7ab3a4232851f3ab29d76f831f7dfef21a534`. `manifest.json` records the CLI digest and RubyInstaller archive provenance. This repository has its own Git history; no Rails repository history is included.
 
 Packaging code is in `packaging/windows/`. Build from a clean committed checkout with Python 3 and `bsdtar`:
 
